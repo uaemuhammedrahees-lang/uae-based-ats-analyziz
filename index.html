@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="UAE-focused ATS Resume Analyzer - Evaluate your resume compatibility with Applicant Tracking Systems and get a detailed score with actionable recommendations">
+    <title>ATS Resume Analyzer - UAE Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#gradient1)" />
+                    <path d="M8 16L14 10L14 22L8 16Z" fill="white" />
+                    <path d="M18 10L24 16L18 22V10Z" fill="white" opacity="0.7" />
+                    <defs>
+                        <linearGradient id="gradient1" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#667eea" />
+                            <stop offset="100%" stop-color="#764ba2" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>ATS Analyzer</span>
+            </div>
+            <nav class="nav">
+                <a href="#about">About</a>
+                <a href="#analyzer">Analyzer</a>
+                <a href="#tips">Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">🇦🇪 UAE Job Market Optimized</div>
+                <h1>Does Your Resume Pass the <span class="gradient-text">ATS Test?</span></h1>
+                <p class="hero-subtitle">90% of UAE companies use Applicant Tracking Systems to filter resumes. Get your
+                    comprehensive ATS compatibility score and UAE market-specific recommendations in seconds.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">ATS Checks</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">0-100</div>
+                        <div class="stat-label">Score Range</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">All</div>
+                        <div class="stat-label">Industries</div>
+                    </div>
+                </div>
+                <a href="#analyzer" class="cta-button">
+                    Analyze Resume Now
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Analyzer Section -->
+    <section id="analyzer" class="analyzer-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Resume Analyzer</h2>
+                <p>Upload your resume or paste the text to get instant ATS compatibility analysis</p>
+            </div>
+
+            <div class="analyzer-container">
+                <!-- Input Panel -->
+                <div class="input-panel glass-card">
+                    <div class="panel-header">
+                        <h3>📄 Your Resume</h3>
+                        <div class="input-tabs">
+                            <button class="tab-btn active" data-tab="paste">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4 4H12M4 8H12M4 12H8" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                                Paste Text
+                            </button>
+                            <button class="tab-btn" data-tab="upload">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 10V3M8 3L5 6M8 3L11 6M3 13H13" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Upload File
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Paste Tab -->
+                    <div class="tab-content active" id="paste-tab">
+                        <textarea id="resume-text"
+                            placeholder="Paste your resume text here...&#10;&#10;Include all sections: Contact Information, Professional Summary, Work Experience, Education, Skills, etc."
+                            rows="15"></textarea>
+                    </div>
+
+                    <!-- Upload Tab -->
+                    <div class="tab-content" id="upload-tab">
+                        <div class="upload-area" id="upload-area">
+                            <input type="file" id="file-input" accept=".txt,.pdf,.doc,.docx" hidden>
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                    <rect width="48" height="48" rx="24" fill="url(#gradient2)" />
+                                    <path d="M24 30V18M24 18L19 23M24 18L29 23M16 32H32" stroke="white" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <defs>
+                                        <linearGradient id="gradient2" x1="0" y1="0" x2="48" y2="48">
+                                            <stop offset="0%" stop-color="#667eea" stop-opacity="0.2" />
+                                            <stop offset="100%" stop-color="#764ba2" stop-opacity="0.2" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h4>Drop your resume here</h4>
+                            <p>or <button class="link-btn" id="browse-btn">browse files</button></p>
+                            <div class="file-info">Supports: TXT, PDF, DOC, DOCX</div>
+                        </div>
+                        <div class="file-preview" id="file-preview" style="display: none;">
+                            <div class="file-details">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                                <div>
+                                    <div class="file-name" id="file-name"></div>
+                                    <div class="file-size" id="file-size"></div>
+                                </div>
+                            </div>
+                            <button class="remove-file-btn" id="remove-file-btn">Remove</button>
+                        </div>
+                    </div>
+
+                    <button class="analyze-btn" id="analyze-btn">
+                        <span class="btn-text">Analyze Resume</span>
+                        <span class="btn-loader" style="display: none;">
+                            <svg class="spinner" width="20" height="20" viewBox="0 0 20 20">
+                                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="3" fill="none"
+                                    stroke-linecap="round" />
+                            </svg>
+                            Analyzing...
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel glass-card" id="results-panel" style="display: none;">
+                    <div class="panel-header">
+                        <h3>📊 Analysis Results</h3>
+                        <button class="reset-btn" id="reset-btn">New Analysis</button>
+                    </div>
+
+                    <!-- Overall Score -->
+                    <div class="score-display">
+                        <div class="score-circle-container">
+                            <svg class="score-circle" viewBox="0 0 200 200">
+                                <circle class="score-circle-bg" cx="100" cy="100" r="85" />
+                                <circle class="score-circle-progress" cx="100" cy="100" r="85" id="score-progress" />
+                            </svg>
+                            <div class="score-value">
+                                <span class="score-number" id="overall-score">0</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="score-label">
+                            <div class="score-status" id="score-status">Excellent</div>
+                            <div class="score-description" id="score-description">Your resume is highly ATS-compatible
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Scores -->
+                    <div class="category-scores">
+                        <h4>Score Breakdown</h4>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <span class="category-name">🤖 ATS Compatibility</span>
+                                <span class="category-score" id="cat-ats">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="bar-ats"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <span class="category-name">📝 Content Quality</span>
+                                <span class="category-score" id="cat-content">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="bar-content"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <span class="category-name">🇦🇪 UAE Market Relevance</span>
+                                <span class="category-score" id="cat-uae">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="bar-uae"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <span class="category-name">✅ Completeness</span>
+                                <span class="category-score" id="cat-complete">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="bar-complete"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-header">
+                                <span class="category-name">🎨 Formatting</span>
+                                <span class="category-score" id="cat-format">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="bar-format"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="recommendations">
+                        <h4>💡 Recommendations</h4>
+                        <div id="recommendations-list"></div>
+                    </div>
+
+                    <!-- Improvement Tips -->
+                    <div class="improvement-tips">
+                        <h4>📚 How to Improve Your CV</h4>
+                        <p class="tips-intro">Based on your analysis, here are specific actions you can take to improve
+                            your score:</p>
+                        <div id="improvement-tips-list"></div>
+                    </div>
+
+                    <!-- Detected Sections -->
+                    <div class="detected-sections">
+                        <h4>✓ Detected Sections</h4>
+                        <div class="sections-grid" id="sections-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="tips-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>ATS Optimization Tips</h2>
+                <p>Follow these best practices to maximize your resume's ATS compatibility</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card glass-card">
+                    <div class="tip-icon">📋</div>
+                    <h3>Use Standard Headings</h3>
+                    <p>Stick to conventional section titles like "Work Experience", "Education", and "Skills" that ATS
+                        systems recognize.</p>
+                </div>
+                <div class="tip-card glass-card">
+                    <div class="tip-icon">🔤</div>
+                    <h3>Include Keywords</h3>
+                    <p>Mirror language from the job description. Include relevant skills, technologies, and industry
+                        terms.</p>
+                </div>
+                <div class="tip-card glass-card">
+                    <div class="tip-icon">🎯</div>
+                    <h3>Simple Formatting</h3>
+                    <p>Avoid tables, text boxes, headers, and footers. Use bullet points and clear section breaks.</p>
+                </div>
+                <div class="tip-card glass-card">
+                    <div class="tip-icon">🇦🇪</div>
+                    <h3>UAE-Specific Info</h3>
+                    <p>Include visa status, Arabic language skills, and GCC experience if applicable to UAE roles.</p>
+                </div>
+                <div class="tip-card glass-card">
+                    <div class="tip-icon">📊</div>
+                    <h3>Quantify Achievements</h3>
+                    <p>Use numbers and metrics to demonstrate impact: "Increased sales by 25%" vs "Improved sales".</p>
+                </div>
+                <div class="tip-card glass-card">
+                    <div class="tip-icon">📄</div>
+                    <h3>File Format Matters</h3>
+                    <p>Submit as .docx or .pdf (text-based). Avoid scanned images or creative designs that ATS can't
+                        parse.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About the Creator</h2>
+                <p>A service created by a job seeker, for job seekers</p>
+            </div>
+            <div class="about-content glass-card">
+                <div class="about-left">
+                    <div class="creator-profile">
+                        <div class="profile-icon">
+                            <svg width="80" height="80" viewBox="0 0 80 80" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect width="80" height="80" rx="20" fill="url(#gradientProfile)" />
+                                <path
+                                    d="M40 42C47.732 42 54 35.732 54 28C54 20.268 47.732 14 40 14C32.268 14 26 20.268 26 28C26 35.732 32.268 42 40 42Z"
+                                    stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M20 66C20 58.268 26.268 52 34 52H46C53.732 52 60 58.268 60 66" stroke="white"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                <defs>
+                                    <linearGradient id="gradientProfile" x1="0" y1="0" x2="80" y2="80">
+                                        <stop offset="0%" stop-color="#667eea" />
+                                        <stop offset="100%" stop-color="#764ba2" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>Muhammed Rahees</h3>
+                        <p class="creator-role">ATS CV Analyzer Creator</p>
+                    </div>
+                </div>
+                <div class="about-right">
+                    <div class="creator-story">
+                        <p class="story-intro">
+                            I'm <strong>Muhammed Rahees</strong>, the creator of this ATS CV Analyzer Service.
+                        </p>
+                        <p class="story-text">
+                            I built this platform because I personally know the pain of a job seeker.
+                            As a job seeker in the UAE, I experienced firsthand how good profiles get rejected simply
+                            because a CV is not ATS-friendly.
+                            Most candidates never receive interview calls—not due to lack of skills, but due to poor CV
+                            structure, keywords, and formatting.
+                        </p>
+                        <p class="story-text">
+                            This service is designed to help job seekers improve their CVs, understand ATS
+                            compatibility,
+                            and increase their chances of getting shortlisted by recruiters—especially in the UAE job
+                            market.
+                        </p>
+                        <p class="story-emphasis">
+                            This is not just a tool, it's a service created by a job seeker, for job seekers.
+                        </p>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Get in Touch</h4>
+                        <div class="contact-links">
+                            <a href="tel:+971543472735" class="contact-link">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path
+                                        d="M18.3 14.4C17.1 14.4 15.9 14.2 14.8 13.9C14.4 13.8 13.9 13.9 13.6 14.2L11.2 16.6C8.4 15.2 4.8 11.6 3.4 8.8L5.8 6.4C6.1 6.1 6.2 5.6 6.1 5.2C5.8 4.1 5.6 2.9 5.6 1.7C5.6 1 5 0.4 4.3 0.4H1.7C1 0.4 0.4 1 0.4 1.7C0.4 11.5 8.5 19.6 18.3 19.6C19 19.6 19.6 19 19.6 18.3V15.7C19.6 15 19 14.4 18.3 14.4Z"
+                                        fill="currentColor" />
+                                </svg>
+                                +971 54 347 2735
+                            </a>
+                            <a href="mailto:uaemuhammedrahees@gmail.com" class="contact-link">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path
+                                        d="M18 4H2C1.4 4 1 4.4 1 5V15C1 15.6 1.4 16 2 16H18C18.6 16 19 15.6 19 15V5C19 4.4 18.6 4 18 4ZM17 6L10 10.5L3 6V5L10 9.5L17 5V6Z"
+                                        fill="currentColor" />
+                                </svg>
+                                uaemuhammedrahees@gmail.com
+                            </a>
+                            <a href="https://www.linkedin.com/in/muhammed-rahees-tk-3728013a3/" target="_blank"
+                                rel="noopener" class="contact-link">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path
+                                        d="M17.04 17.043h-2.962v-4.64c0-1.107-.023-2.531-1.544-2.531-1.544 0-1.78 1.204-1.78 2.449v4.722H7.793V7.5h2.844v1.3h.039c.397-.75 1.364-1.54 2.808-1.54 3.001 0 3.556 1.974 3.556 4.545v5.238zM4.447 6.194c-.954 0-1.72-.776-1.72-1.729 0-.952.766-1.728 1.72-1.728.95 0 1.72.776 1.72 1.728 0 .953-.77 1.729-1.72 1.729zm1.48 10.849h-2.96V7.5h2.96v9.543zM18.521 0H1.476C.66 0 0 .645 0 1.44v17.12C0 19.355.66 20 1.476 20h17.045c.815 0 1.479-.645 1.479-1.44V1.44C20 .645 19.336 0 18.521 0z"
+                                        fill="currentColor" />
+                                </svg>
+                                LinkedIn Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ATS Resume Analyzer. Optimized for UAE Job Market.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
